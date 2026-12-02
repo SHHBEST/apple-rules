@@ -9,11 +9,13 @@ RULE-SET,https://raw.githubusercontent.com/SHHBEST/apple-rules/main/dist/apple.l
 
 ## 文件分工
 
-- `custom-apple.list`：手动维护。你可以直接在 GitHub 编辑，增加或删除 Apple 域名；不要编辑 `dist/apple.list`。
+- `custom-apple.list`：手动维护。直接在 GitHub 编辑，使用 `DOMAIN,主机名` 或 `DOMAIN-SUFFIX,域名后缀`，无需写策略；不要编辑 `dist/apple.list`。
 - `dist/apple.list`：GitHub Actions 生成。它聚合 SukkaW/Surge 的 `apple_services`、`apple_cn`、`apple_intelligence`、`apple_cdn`，再加入 `custom-apple.list` 并去重。
 - `build.py`：下载、聚合、校验脚本。
-- `.github/workflows/build-apple.yml`：每天北京时间 04:17 自动更新，也支持手动运行。
+- `.github/workflows/build-apple.yml`：每天北京时间 04:17 检查；手动清单提交到 `main` 后也会构建，支持手动运行。
 
 构建失败时不会提交坏文件，客户端会继续使用上一版 `dist/apple.list`。检查内容覆盖 `apple.com`、`icloud.com`、CloudKit、App Store、Apple CDN、Apple Intelligence、推送和 `custom-apple.list` 中的补充项。
 
 主配置中使用这条聚合规则后，可以删除旧的四条 Sukka Apple 订阅和手写的 Apple 规则，避免重复匹配。Apple 策略组本身建议保持 `Apple = select, DIRECT`。
+
+上游规则及生成清单依据 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的 AGPL-3.0 条款分发；`build.py` 只负责下载、校验、去重和生成，不改变上游规则含义。
