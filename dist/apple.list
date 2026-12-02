@@ -205,3 +205,6 @@ DOMAIN-SUFFIX,courier.push.apple.com
 DOMAIN-SUFFIX,gateway.push.apple.com
 DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,itun.es
+DOMAIN-WILDCARD,*-courier.push.apple.com
+DOMAIN-WILDCARD,*-gateway.push.apple.com
+DOMAIN-WILDCARD,*-push.apple.com
