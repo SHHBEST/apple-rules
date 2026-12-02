@@ -30,10 +30,13 @@ def parse_non_ip(name, data):
         fields = [field.strip() for field in line.split(',')]
         kind = fields[0]
         value = fields[1] if len(fields) > 1 else ''
-        if kind in {'DOMAIN', 'DOMAIN-SUFFIX'}:
+        if kind in {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-WILDCARD'}:
             value = value.lower().rstrip('.')
-            if len(fields) != 2 or not DOMAIN.fullmatch(value):
-                raise ValueError(f'{name}:{number}: invalid domain')
+            if len(fields) != 2 or (kind != 'DOMAIN-WILDCARD' and not DOMAIN.fullmatch(value)):
+                if kind == 'DOMAIN-WILDCARD' and not re.fullmatch(r'[a-z0-9*?._-]+', value):
+                    raise ValueError(f'{name}:{number}: invalid wildcard domain')
+                if kind != 'DOMAIN-WILDCARD':
+                    raise ValueError(f'{name}:{number}: invalid domain')
         elif kind in {'IP-CIDR', 'IP-CIDR6'}:
             network = ipaddress.ip_network(value, strict=False)
             if network.version != (4 if kind == 'IP-CIDR' else 6) or fields[2:] not in ([], ['no-resolve']):
