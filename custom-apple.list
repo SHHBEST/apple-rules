@@ -6,3 +6,7 @@ DOMAIN-SUFFIX,gateway.push.apple.com
 DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,itun.es
+# Apple Push Service uses numeric host prefixes such as 38-courier.push.apple.com.
+DOMAIN-WILDCARD,*-courier.push.apple.com
+DOMAIN-WILDCARD,*-gateway.push.apple.com
+DOMAIN-WILDCARD,*-push.apple.com
