@@ -13,6 +13,7 @@ SOURCES = {
     'apple_cdn': ('domainset/apple_cdn.conf', 100),
 }
 DOMAIN = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\Z', re.I)
+CANARY = '7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
 
 
 def fetch(url, output):
@@ -30,21 +31,16 @@ def parse_non_ip(name, data):
         kind = fields[0]
         value = fields[1] if len(fields) > 1 else ''
         if kind in {'DOMAIN', 'DOMAIN-SUFFIX'}:
-            host = value.strip().lower().rstrip('.')
-            if not DOMAIN.fullmatch(host):
+            value = value.lower().rstrip('.')
+            if len(fields) != 2 or not DOMAIN.fullmatch(value):
                 raise ValueError(f'{name}:{number}: invalid domain')
-        elif kind == 'IP-CIDR':
-            ipaddress.ip_network(value, strict=False)
-            if fields[2:] not in ([], ['no-resolve']):
-                raise ValueError(f'{name}:{number}: invalid IP options')
-        elif kind == 'IP-CIDR6':
-            if ipaddress.ip_network(value, strict=False).version != 6:
-                raise ValueError(f'{name}:{number}: invalid IPv6 rule')
-            if fields[2:] not in ([], ['no-resolve']):
-                raise ValueError(f'{name}:{number}: invalid IPv6 options')
+        elif kind in {'IP-CIDR', 'IP-CIDR6'}:
+            network = ipaddress.ip_network(value, strict=False)
+            if network.version != (4 if kind == 'IP-CIDR' else 6) or fields[2:] not in ([], ['no-resolve']):
+                raise ValueError(f'{name}:{number}: invalid IP rule')
+            value = f'{network},no-resolve'
         elif kind == 'PROCESS-NAME':
-            value = value.strip()
-            if not value or ',' in value:
+            if len(fields) != 2 or not re.fullmatch(r'[a-zA-Z0-9_.-]+', value):
                 raise ValueError(f'{name}:{number}: invalid process rule')
         else:
             raise ValueError(f'{name}:{number}: unsupported rule type {kind}')
@@ -58,10 +54,11 @@ def parse_domainset(name, data):
         host = raw.strip()
         if not host or host.startswith('#'):
             continue
+        kind = 'DOMAIN-SUFFIX' if host.startswith('.') else 'DOMAIN'
         host = host.lstrip('.')
         if not DOMAIN.fullmatch(host):
             raise ValueError(f'{name}:{number}: invalid domain-set entry')
-        result.append(('DOMAIN-SUFFIX', host.lower()))
+        result.append((kind, host.lower()))
     return result
 
 
@@ -72,16 +69,21 @@ def main():
         for name, (path, minimum) in SOURCES.items():
             file = folder / name
             fetch(f'{BASE}/{path}', file)
-            data = parse_domainset(name, file.read_bytes()) if name == 'apple_cdn' else parse_non_ip(name, file.read_bytes())
-            if len(data) < minimum:
-                raise ValueError(f'{name}: too few rules ({len(data)})')
+            contents = file.read_bytes()
+            declared = re.search(rb'(?m)^# Size: (\d+)$', contents)
+            if not declared or b'# License: AGPL 3.0' not in contents or not contents.rstrip().endswith(b'################## EOF ##################'):
+                raise ValueError(f'{name}: unexpected or incomplete source')
+            data = parse_domainset(name, contents) if name == 'apple_cdn' else parse_non_ip(name, contents)
+            if not minimum <= len(data) <= 5000 or int(declared[1]) != len(data):
+                raise ValueError(f'{name}: unexpected rule count ({len(data)})')
             rules.extend(data)
             print(f'{name}: {len(data)} rules')
     custom = parse_non_ip('custom-apple.list', (ROOT / 'custom-apple.list').read_bytes())
     rules.extend(custom)
-    unique = list(dict.fromkeys(rules))
+    unique = list(dict.fromkeys(rule for rule in rules if rule[1] != CANARY))
     required = ('push.apple.com', 'courier.push.apple.com', 'gateway.push.apple.com', 'icloud-content.com',
-                'apple.com', 'icloud.com', 'apple-cloudkit.com', 'appstore.com')
+                'www.apple.com', 'www.icloud.com', 'api.apple-cloudkit.com', 'apps.apple.com',
+                'appstore.com', 's.mzstatic.com', 'apple-relay.cloudflare.com')
     for host in required:
         if not any(kind == 'DOMAIN' and value == host or kind == 'DOMAIN-SUFFIX' and (value == host or host.endswith('.' + value))
                    for kind, value in unique):
