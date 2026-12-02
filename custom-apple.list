@@ -1,6 +1,7 @@
 # 手动维护的 Apple 补充规则；可直接在 GitHub 编辑本文件。
-# 这些域名在 Sukka Apple 规则中没有明确覆盖，统一交给 Apple 策略组。
+# 这些域名作为明确的手动补充，统一交给 Apple 策略组。
 DOMAIN-SUFFIX,push.apple.com
 DOMAIN-SUFFIX,courier.push.apple.com
 DOMAIN-SUFFIX,gateway.push.apple.com
 DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,mzstatic.com
