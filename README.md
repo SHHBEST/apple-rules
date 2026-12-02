@@ -18,4 +18,4 @@ RULE-SET,https://raw.githubusercontent.com/SHHBEST/apple-rules/main/dist/apple.l
 
 主配置中使用这条聚合规则后，可以删除旧的四条 Sukka Apple 订阅和手写的 Apple 规则，避免重复匹配。Apple 策略组本身建议保持 `Apple = select, DIRECT`。
 
-上游规则及生成清单依据 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的 AGPL-3.0 条款分发；`build.py` 只负责下载、校验、去重和生成，不改变上游规则含义。
+上游规则及生成清单依据 [SukkaW/Surge](https://github.com/SukkaW/Surge) 的 [AGPL-3.0 条款](LICENSE) 分发。`build.py` 保留 CDN 精确域名与后缀匹配的区别，使用 `no-resolve` 处理 IP 段，并移除上游标记域名。
