@@ -3,7 +3,6 @@
 # The policy is supplied by the subscriber, normally Apple = DIRECT.
 # Do not edit this generated file; edit custom-apple.list instead.
 
-DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,apple.co
 DOMAIN-SUFFIX,apple.com
@@ -28,7 +27,7 @@ PROCESS-NAME,fmfd
 PROCESS-NAME,findmydevice-user-agent
 PROCESS-NAME,CoreLocationAgent
 PROCESS-NAME,WeatherWidget
-IP-CIDR,17.0.0.0/8
+IP-CIDR,17.0.0.0/8,no-resolve
 DOMAIN-SUFFIX,apple.com.cn
 DOMAIN-SUFFIX,cn.apple.com
 DOMAIN-SUFFIX,icloud.com.cn
@@ -43,7 +42,6 @@ DOMAIN,apple-relay.apple.com
 DOMAIN,gspe1-ssl.ls.apple.com
 DOMAIN,apple-relay.cloudflare.com
 DOMAIN,apple-relay.fastly-edge.com
-DOMAIN-SUFFIX,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,cds.apple.com
 DOMAIN-SUFFIX,cl1.apple.com
@@ -205,3 +203,4 @@ DOMAIN-SUFFIX,gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN-SUFFIX,push.apple.com
 DOMAIN-SUFFIX,courier.push.apple.com
 DOMAIN-SUFFIX,gateway.push.apple.com
+DOMAIN-SUFFIX,mzstatic.com
