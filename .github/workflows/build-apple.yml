@@ -1,0 +1,29 @@
+name: Build Apple Surge rules
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 20 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: build-apple-rules
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Download, aggregate and validate Apple sources
+        run: python3 build.py
+      - name: Commit generated Apple rules
+        run: |
+          git add dist/apple.list
+          if git diff --cached --quiet; then
+            echo 'No Apple rule changes.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Build Apple Surge rules'
+          git push origin HEAD:main
