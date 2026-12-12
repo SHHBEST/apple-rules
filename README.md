@@ -9,7 +9,8 @@ RULE-SET,https://raw.githubusercontent.com/SHHBEST/apple-rules/main/dist/apple.l
 
 ## 文件分工
 
-- `custom-apple.list`：手动维护。直接在 GitHub 编辑，使用 `DOMAIN,主机名` 或 `DOMAIN-SUFFIX,域名后缀`，无需写策略；不要编辑 `dist/apple.list`。
+- 在 `custom-apple.list` 手动添加 `DOMAIN,主机名`、`DOMAIN-SUFFIX,域名后缀` 或 `DOMAIN-WILDCARD,通配主机名`，不要添加策略名。
+- 从 [v2fly](https://github.com/v2fly/domain-list-community/tree/master/data) 的 `apple` 和 `apple-music` 仅筛选符合条件的区域域名及具体服务，许可见 [MIT](LICENSE-v2fly)。工作流抽查 [Apple 官方清单](https://support.apple.com/en-us/101555) 并在摘要中列出差异。共享域名需人工确认，网页不可用不影响核心规则构建。
 - `dist/apple.list`：GitHub Actions 生成。它聚合 SukkaW/Surge 的 `apple_services`、`apple_cn`、`apple_intelligence`、`apple_cdn`，再加入 `custom-apple.list` 并去重。
 - `build.py`：下载、聚合、校验脚本。
 - `.github/workflows/build-apple.yml`：每天北京时间 04:17 检查；手动清单提交到 `main` 后也会构建，支持手动运行。

@@ -6,7 +6,17 @@ DOMAIN-SUFFIX,gateway.push.apple.com
 DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,itun.es
-# Apple Push Service uses numeric host prefixes such as 38-courier.push.apple.com.
+# 数字前缀已由 push.apple.com 后缀覆盖，保留现有匹配以便核对日志。
 DOMAIN-WILDCARD,*-courier.push.apple.com
 DOMAIN-WILDCARD,*-gateway.push.apple.com
 DOMAIN-WILDCARD,*-push.apple.com
+# 音乐和实况照片，即使上游调整也保留
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,musickit.net
+DOMAIN-SUFFIX,apple-livephotoskit.com
+# Apple 官方网络清单中的通用链接、Safari 和运营商配置更新
+DOMAIN,app-site-association.networking.apple
+DOMAIN,token.safebrowsing.apple
+DOMAIN,appldnld.apple.com.edgesuite.net
+DOMAIN,icons.axm-usercontent-apple.com
+DOMAIN,upload.appleschoolcontent.com
