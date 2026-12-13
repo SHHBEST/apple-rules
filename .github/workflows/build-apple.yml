@@ -21,7 +21,7 @@ jobs:
         run: python3 build.py
       - name: Commit generated Apple rules
         run: |
-          git add dist/apple.list
+          git add -- dist/
           if git diff --cached --quiet; then
             echo 'No Apple rule changes.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
